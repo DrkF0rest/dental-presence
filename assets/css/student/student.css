@@ -1,0 +1,755 @@
+/* student.css */
+
+/* extend student dashboard styling */
+#app-layout .print-only-header {
+    display: none;
+}
+
+#app-layout .dashboard-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+#app-layout .student-qr-camera-column {
+    display: grid;
+    place-items: center;
+    width: min(100%, 352px);
+    max-width: 100%;
+    box-sizing: border-box;
+    justify-self: center;
+    padding: 1rem;
+    background: #0f1c33;
+}
+#app-layout .dashboard-header-flex h4 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+.font-semibold {
+    font-weight: 600;
+}
+.text-blue {
+    color: #3b82f6;
+}
+.mt-6 {
+    margin-top: 1.5rem;
+}
+.presensi-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+#app-layout .presensi-card {
+    padding: 1.5rem;
+}
+#app-layout .presensi-label {
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+#app-layout .presensi-time {
+    margin-bottom: 0.25rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+#app-layout .presensi-status {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+#app-layout .btn-full-width {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 8px;
+    background-color: #3b82f6;
+    color: #fff;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.2s;
+}
+#app-layout .btn-full-width:hover {
+    background-color: #2563eb;
+}
+#app-layout .student-qr-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 1rem;
+    width: min(100%, 640px);
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+#app-layout .student-qr-eyebrow {
+    color: var(--scanner-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+#app-layout .student-qr-details h3 {
+    margin: 0;
+    color: var(--scanner-ink);
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+#app-layout .student-qr-steps {
+    display: flex;
+    width: 100%;
+    gap: 0.6rem;
+    margin: 0.25rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+#app-layout .student-qr-steps li {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.65rem 0.7em;
+    border: 1px solid #e1e9e7;
+    border-radius: 5px;
+    color: #73817f;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+#app-layout .student-qr-steps li span {
+    color: #98a7a4;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+#app-layout .student-qr-steps li.is-current,
+#app-layout .student-qr-steps li.is-complete {
+    border-color: #b5ded6;
+    background: var(--scanner-soft);
+    color: var(--scanner-ink);
+}
+
+#app-layout .student-qr-steps li.is-current span,
+#app-layout .student-qr-steps li.is-complete span {
+    color: var(--scanner-accent);
+}
+
+#app-layout .student-qr-status {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    min-height: 1.5rem;
+    margin: 0.25rem 0 0;
+    color: #667875;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+#app-layout .student-qr-status[data-state="success"] {
+    color: #1d4ed8;
+}
+
+#app-layout .student-qr-status[data-state="error"] {
+    color: #b54736;
+}
+
+#app-layout .student-qr-status-dot {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    margin-top: 0.35rem;
+    border-radius: 50%;
+    background: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.14);
+}
+
+#app-layout .student-qr-status[data-state="error"] .student-qr-status-dot {
+    background: #d45b48;
+    box-shadow: 0 0 0 4px rgba(212, 91, 72, 0.12);
+}
+
+#app-layout .student-qr-status[data-state="working"] .student-qr-status-dot {
+    animation: scanner-pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes scanner-pulse {
+    50% { opacity: 0.35; }
+}
+
+#app-layout .kehadiran-card {
+    display: flex;
+    align-items: center;
+    padding: 2rem;
+    gap: 3rem;
+}
+.kehadiran-chart-wrap {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+}
+.kehadiran-list {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+.kehadiran-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.875rem;
+}
+.kehadiran-item .k-label {
+    color: var(--text-main);
+}
+.kehadiran-item .k-val {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+#app-layout .btn-outline-small {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.85rem;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #475569;
+    text-decoration: none;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+#app-layout .btn-outline-small:hover {
+    background: #e2e8f0;
+    border-color: #94a3b8;
+    color: #0f172a;
+}
+#app-layout .jadwal-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+#app-layout .student-qr-scanner-card {
+    --scanner-ink: #1e3a8a;
+    --scanner-accent: #2563eb;
+    --scanner-soft: #eff6ff;
+    display: block;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 18px 45px rgba(30, 64, 175, 0.08);
+}
+
+#app-layout .student-qr-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+#app-layout [hidden] {
+    display: none !important;
+}
+
+#app-layout .student-qr-reader {
+    width: min(100%, 320px);
+    aspect-ratio: 4 / 3;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid rgba(191, 219, 254, 0.25);
+    border-radius: 5px;
+    background: #0b1630;
+}
+
+#app-layout .student-qr-reader video {
+    display: block;
+    width: 100% !important;
+    max-width: 100%;
+    height: 100% !important;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+#app-layout .student-qr-instruction {
+    margin: 0;
+    color: #526766;
+    line-height: 1.6;
+}
+
+#app-layout .student-qr-complete {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    padding: 2rem;
+}
+
+#app-layout .student-qr-complete-icon {
+    display: grid;
+    width: 56px;
+    height: 56px;
+    place-items: center;
+    border-radius: 50%;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 1.5rem;
+}
+
+#app-layout .student-qr-complete[data-state="tercatat"] .student-qr-complete-icon {
+    background: #eff6ff;
+    color: #1e40af;
+}
+
+#app-layout .student-qr-complete-copy h3 {
+    margin: 0.2rem 0 0.35rem;
+    color: #1e3a8a;
+    font-size: 1.35rem;
+    line-height: 1.3;
+}
+
+#app-layout .student-qr-complete-copy p {
+    margin: 0;
+    color: #526766;
+    line-height: 1.6;
+}
+
+#app-layout .student-qr-completion-times {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    width: 100%;
+    margin: 0.75rem 0 0;
+}
+
+#app-layout .student-qr-completion-times > div {
+    min-width: 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid #e1e9e7;
+}
+
+#app-layout .student-qr-completion-times dt {
+    color: #667875;
+    font-size: 0.8rem;
+}
+
+#app-layout .student-qr-completion-times dd {
+    margin: 0.25rem 0 0;
+    color: #1e3a8a;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+@media (max-width: 900px) {
+    #app-layout .student-qr-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #app-layout .student-qr-camera-column {
+        padding: 1rem;
+    }
+
+    #app-layout .student-qr-reader {
+        width: min(100%, 420px);
+    }
+
+    #app-layout .student-qr-details {
+        gap: 0.85rem;
+        padding: 1.5rem;
+    }
+
+    #app-layout .student-qr-details h3 {
+        font-size: 1.4rem;
+    }
+}
+
+@media (max-width: 600px) {
+    #app-layout .dashboard-header-flex {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    #app-layout .dashboard-header-flex h4 {
+        font-size: 1rem;
+    }
+
+    #app-layout .presensi-cards-grid {
+        gap: 0.65rem;
+    }
+
+    #app-layout .presensi-card {
+        padding: 0.9rem;
+    }
+
+    #app-layout .presensi-time {
+        font-size: 1.3rem;
+    }
+
+    #app-layout .kehadiran-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.25rem;
+        padding: 1.1rem;
+    }
+
+    #app-layout .kehadiran-chart-wrap {
+        align-self: center;
+    }
+
+    #app-layout .student-qr-camera-column {
+        padding: 0.5rem;
+    }
+
+    #app-layout .student-qr-reader {
+        width: min(100%, 250px);
+        aspect-ratio: 1 / 1;
+    }
+
+    #app-layout .student-qr-details {
+        gap: 0.75rem;
+        padding: 1rem;
+    }
+
+    #app-layout .student-qr-complete {
+        grid-template-columns: 44px minmax(0, 1fr);
+        gap: 0.75rem;
+        padding: 1.25rem;
+    }
+
+    #app-layout .student-qr-complete-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 1.2rem;
+    }
+
+    #app-layout .student-qr-complete-copy h3 {
+        font-size: 1.15rem;
+    }
+
+    #app-layout .student-qr-completion-times {
+        gap: 0.75rem;
+    }
+}
+
+@media (max-width: 380px) {
+    #app-layout .presensi-cards-grid,
+    #app-layout .student-qr-completion-times {
+        grid-template-columns: 1fr;
+    }
+
+    #app-layout .student-qr-steps {
+        flex-direction: column;
+    }
+
+    #app-layout .student-qr-steps li {
+        min-height: 42px;
+    }
+}
+
+.chart-center-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.chart-center-text .percent-val {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.chart-center-text .percent-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.chart-legend-custom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    font-size: 0.875rem;
+    color: var(--text-main);
+}
+
+.legend-color {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.bg-green { background-color: #22c55e; }
+.bg-blue { background-color: #3b82f6; }
+.bg-orange { background-color: #f59e0b; }
+.bg-red { background-color: #ef4444; }
+
+.badge {
+    padding: 0.25rem 0.5rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.badge-hadir { background-color: #dcfce7; color: #166534; }
+.badge-izin { background-color: #fef3c7; color: #92400e; }
+.badge-sakit { background-color: #dbeafe; color: #1e40af; }
+.badge-tanpa_keterangan { background-color: #fee2e2; color: #991b1b; }
+.badge-terlambat { background-color: #ffedd5; color: #9a3412; }
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #printable-jadwal, #printable-jadwal * {
+        visibility: visible;
+    }
+    #printable-jadwal {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+    #app-layout .print-only-header {
+        display: flex !important;
+    }
+}
+
+@media (max-width: 1024px) {
+    #app-layout .presensi-label,
+    #app-layout .presensi-status,
+    #app-layout .student-qr-instruction,
+    #app-layout .student-qr-status,
+    #app-layout .student-qr-steps li,
+    #app-layout .student-qr-complete-copy p,
+    #app-layout .student-qr-completion-times dt {
+        font-size: 14px;
+        line-height: 1.45;
+    }
+
+    #app-layout .presensi-card,
+    #app-layout .kehadiran-card,
+    #app-layout .student-qr-details,
+    #app-layout .student-qr-complete {
+        padding: 18px;
+    }
+
+    #app-layout .presensi-time {
+        font-size: 1.55rem;
+    }
+
+    #app-layout .student-qr-eyebrow {
+        font-size: 14px;
+    }
+
+    #app-layout .student-qr-details h3,
+    #app-layout .student-qr-complete-copy h3 {
+        font-size: 1.3rem;
+        line-height: 1.35;
+    }
+
+    #app-layout .student-qr-completion-times dd {
+        font-size: 1.35rem;
+    }
+
+    #app-layout .student-qr-steps li {
+        min-height: 46px;
+        padding: 10px 12px;
+    }
+
+    #app-layout .student-qr-steps li span {
+        width: 26px;
+        height: 26px;
+        font-size: 13px;
+    }
+
+    #app-layout .btn-full-width {
+        min-height: 44px;
+        font-size: 14px;
+    }
+
+    #app-layout .table-scroll-wrap .data-table-clean th,
+    #app-layout .table-scroll-wrap .data-table-clean td {
+        font-size: 14px;
+        line-height: 1.45;
+    }
+}
+
+@media (max-width: 600px) {
+    #app-layout .schedule-table-wrap {
+        overflow: visible;
+    }
+
+    #app-layout .schedule-table,
+    #app-layout .schedule-table tbody {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    #app-layout .schedule-table thead {
+        display: none;
+    }
+
+    #app-layout .schedule-table tbody tr[data-day] {
+        display: block;
+        margin: 0;
+        padding: 0 0 8px;
+        border: 0 !important;
+        border-bottom: 1px solid #dbe3ee !important;
+        background: transparent;
+    }
+
+    #app-layout .schedule-table tbody tr[data-day-start] {
+        padding-top: 8px;
+    }
+
+    #app-layout .schedule-table tbody tr[data-day-start]::before {
+        display: block;
+        padding: 8px 12px;
+        border-radius: 8px 8px 0 0;
+        background: #f1f5f9;
+        color: #334155;
+        content: attr(data-day);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    #app-layout .schedule-table tbody tr[data-day] td {
+        display: grid;
+        grid-template-columns: 92px minmax(0, 1fr);
+        align-items: start;
+        gap: 8px;
+        width: 100% !important;
+        min-width: 0;
+        padding: 7px 10px;
+        border: 0;
+        border-right: 1px solid #e2e8f0;
+        border-left: 1px solid #e2e8f0;
+        background: #fff;
+        color: #334155;
+        font-size: 13px;
+        line-height: 1.4;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    #app-layout .schedule-table tbody tr[data-day] td:last-child {
+        border-bottom: 1px solid #e2e8f0;
+        border-radius: 0 0 8px 8px;
+    }
+
+    #app-layout .schedule-table tbody tr[data-day] td[rowspan] {
+        display: none;
+    }
+
+    #app-layout .schedule-table tbody tr[data-day] td::before {
+        color: #64748b;
+        content: attr(data-label);
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    #app-layout .schedule-table tbody tr[data-day] td[data-label="Waktu"] {
+        color: #1d4ed8;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    #app-layout .schedule-table tbody tr:not([data-day]) {
+        display: block;
+    }
+
+    #app-layout .schedule-table tbody tr:not([data-day]) td {
+        display: block;
+        width: 100%;
+        padding: 20px 14px;
+        white-space: normal;
+    }
+
+    #app-layout .dashboard-header-flex {
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    #app-layout .dashboard-header-flex h4 {
+        font-size: 1.1rem;
+        line-height: 1.4;
+    }
+
+    #app-layout .presensi-cards-grid {
+        gap: 12px;
+    }
+
+    #app-layout .presensi-card {
+        min-height: 112px;
+        padding: 14px 12px;
+    }
+
+    #app-layout .presensi-time {
+        font-size: 1.3rem;
+    }
+
+    #app-layout .kehadiran-card {
+        gap: 16px;
+        padding: 16px 14px;
+    }
+
+    #app-layout .student-qr-layout {
+        gap: 12px;
+    }
+
+    #app-layout .student-qr-camera-column {
+        padding: 12px;
+    }
+
+    #app-layout .student-qr-reader {
+        width: min(100%, 320px);
+    }
+
+    #app-layout .student-qr-details,
+    #app-layout .student-qr-complete {
+        padding: 16px 14px;
+    }
+
+    #app-layout .student-qr-details h3,
+    #app-layout .student-qr-complete-copy h3 {
+        font-size: 1.2rem;
+    }
+
+    #app-layout .student-qr-completion-times {
+        gap: 12px;
+    }
+
+    #app-layout .student-qr-completion-times > div {
+        min-height: 72px;
+        padding: 12px;
+    }
+}
