@@ -2,6 +2,16 @@
 
 Dental Presence adalah aplikasi presensi digital **Yayasan Hang Tuah — SMK Dental Asisten Sekesal Jakarta**. Panduan ini menjelaskan penggunaan dashboard **Admin/Pengelola**, **Guru**, dan **Siswa**.
 
+## Konfigurasi database
+
+Salin `.env.example` menjadi `.env`, lalu isi kredensial database:
+
+```bash
+cp .env.example .env
+```
+
+`config/config.php` membaca `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, dan `DB_NAME` dari `.env`. File `.env` tidak boleh di-commit karena berisi rahasia.
+
 ## Membuka aplikasi
 
 1. Jalankan aplikasi melalui alamat yang disediakan sekolah atau administrator.
